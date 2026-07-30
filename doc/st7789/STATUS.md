@@ -1,6 +1,6 @@
 # 개발 현황 (STATUS)
 
-> 기준일: 2026-07-31 — 이 문서는 append하지 않고 매번 "현재 기준"으로 덮어써서 갱신한다. 히스토리는 DEVLOG.md에 남긴다.
+> 기준일: 2026-07-31 (2번째 DevKit 실기 확인 + LED 안내 반영) — 이 문서는 append하지 않고 매번 "현재 기준"으로 덮어써서 갱신한다. 히스토리는 DEVLOG.md에 남긴다.
 
 ## ✅ 완료
 
@@ -16,7 +16,8 @@
 - 한글 단어(종목명 20개·환율명 4개·날씨문구 등, 12px 통일) + HERO 숫자 글리프(44px, 콤마/콜론/마침표/마이너스 포함) `tools/gen_assets.py`로 생성(`assets.h`, 약 17KB — 아이콘 없이 문자만 써서 CYD 프로젝트보다 훨씬 작음). `preview.png`/`preview_digits.png`로 육안 검증 완료.
 - `pio run -e ST7789-225-Dashboard` 컴파일 성공 확인 (RAM 19.1%, Flash 34.5% — `huge_app.csv` 단일 3MB 앱 파티션 기준).
 - `platformio.ini`에 `[env:ST7789-225-Dashboard]` 환경 추가(`board = esp32dev`). 환경 이름에 마침표(`.`)를 쓸 수 없어(PlatformIO 제약) 프로젝트 폴더/메인 스케치 파일명을 `ST7789-2.25-Dashboard`에서 `ST7789-225-Dashboard`로 바로잡음.
-- **실기 업로드 완료**: `/dev/cu.usbserial-0001`(CP2102 — ESP32 DevKit 표준 USB-시리얼 칩)로 연결된 실물 보드에 플래시 성공. RTS 펄스 강제 리셋 후 시리얼 로그로 크래시 없는 단일 부팅 확인, WiFiManager가 저장된 Wi-Fi 없이 정상적으로 설정 AP(`ST7789-Dashboard-Setup`)를 띄우는 것까지 확인.
+- **실기 업로드 완료 — 서로 다른 DevKit 2대에서 확인**: `/dev/cu.usbserial-0001`(CP2102)과 `/dev/cu.usbserial-3120`(CH340, 다른 제조사 DevKit) 양쪽 모두 플래시 성공. RTS 펄스 강제 리셋 후 시리얼 로그로 매번 크래시 없는 단일 부팅 확인. GPIO 번호는 ESP32 칩 자체 기준이라 DevKit 제조사가 달라도 동일하게 적용됨을 실측으로 확인.
+- **온보드 LED 관련 문의 대응**: GPIO2(DC로 사용) 토글이 DevKit에 흔히 내장된 GPIO2 직결 파란 LED와 상호작용해 화면 미연결 상태에서도 LED가 반응할 수 있음을 사용 설명서에 추가(9번 섹션) — 오작동 아님.
 
 ## 🚧 진행 중
 
