@@ -105,7 +105,7 @@
 
   <div class="eyebrow">Documentation Hub <span id="pageUpdated"></span></div>
   <h1>CYD Dashboard — 문서 모음</h1>
-  <p class="lede">ESP32-2432S028R("Cheap Yellow Display") 보드로 서울 날씨·원화 환율·국내 증시 20종목을 보여주는 임베디드 대시보드.</p>
+  <p class="lede">ESP32-2432S028R("Cheap Yellow Display") 보드로 서울 날씨·원화 환율·국내 증시 20종목을 보여주는 임베디드 대시보드. 같은 데이터를 다른 보드(ESP32-WROOM-32 + 2.25" ST7789)에 올린 자매 프로젝트 문서도 함께 정리되어 있음.</p>
   <a class="back" href="https://peter-cho-70.github.io/">← 문서 허브로 돌아가기</a>
 
   <div class="filter-wrap">
@@ -135,6 +135,12 @@
         <span class="doc-desc">날짜별 개발 타임라인 — 새 항목은 맨 위에 계속 append.</span>
         <span class="doc-path">doc/DEVLOG.md</span>
       </a>
+      <a class="doc" href="viewer.html?file=PROJECTS.md" data-tags="여러 프로젝트 관리 빌드 업로드 default_envs platformio 수정 st7789 weatherclock stockticker">
+        <span class="doc-title">여러 프로젝트 관리하기 (PROJECTS)</span>
+        <span class="chip live">현행</span>
+        <span class="doc-desc">같은 저장소 안 여러 보드용 프로그램(WeatherClock/StockTicker/CYD/ST7789)을 어떻게 구분해서 빌드·업로드·수정하는지.</span>
+        <span class="doc-path">doc/PROJECTS.md</span>
+      </a>
     </div>
   </section>
 
@@ -150,11 +156,36 @@
     <h2>📖 사용 설명서 <span class="folder">doc/guide/</span></h2>
     <p class="section-desc">보드를 처음 받아서 프로그램을 올리고 쓰는 사람을 위한 안내 — 개발 지식 없이도 따라할 수 있도록 작성.</p>
     <div class="doc-list">
-      <a class="doc" href="viewer.html?file=guide/setup.md" data-tags="사용법 설명서 시작 설정 wifi 종목추가 장구분 프리장 정규장 넥스트장 장마감 문제해결 트러블슈팅">
-        <span class="doc-title">사용 설명서 — 설치부터 종목 추가까지</span>
+      <a class="doc" href="viewer.html?file=guide/setup.md" data-tags="cyd esp32-2432s028r 사용법 설명서 시작 설정 wifi 종목추가 장구분 프리장 정규장 넥스트장 장마감 문제해결 트러블슈팅 터치">
+        <span class="doc-title">사용 설명서 — CYD(ESP32-2432S028R), 설치부터 종목 추가까지</span>
         <span class="chip live">현행</span>
-        <span class="doc-desc">화면 보는 법, Wi-Fi 설정, 종목 추가/삭제, 장 구분(프리장·정규장·넥스트장) 설명, 문제 해결.</span>
+        <span class="doc-desc">화면 보는 법, Wi-Fi 설정, 종목 추가/삭제, 장 구분(프리장·정규장·넥스트장) 설명, 문제 해결. 터치로 조작.</span>
         <span class="doc-path">doc/guide/setup.md</span>
+      </a>
+      <a class="doc" href="viewer.html?file=guide/st7789-setup.md" data-tags="st7789 esp32-wroom-32 사용법 설명서 배선도 배선 wifi boot버튼 종목추가 오프셋 colstart rowstart 문제해결 트러블슈팅">
+        <span class="doc-title">사용 설명서 — ST7789 2.25" (ESP32-WROOM-32), 배선도부터 종목 추가까지</span>
+        <span class="chip live">현행</span>
+        <span class="doc-desc">8핀 배선도, Wi-Fi 설정, BOOT 버튼 조작(터치 없음), 화면이 잘리거나 뒤집혀 보일 때 체크리스트.</span>
+        <span class="doc-path">doc/guide/st7789-setup.md</span>
+      </a>
+    </div>
+  </section>
+
+  <section data-sec>
+    <h2>🖥️ ST7789 2.25" 자매 프로젝트 <span class="folder">doc/st7789/</span></h2>
+    <p class="section-desc">같은 날씨·환율·증시 데이터를 범용 ESP32-WROOM-32 + 2.25" ST7789(76×284, 터치 없음) 패널에 올린 별도 프로젝트의 개발 현황/기록.</p>
+    <div class="doc-list">
+      <a class="doc" href="viewer.html?file=st7789/STATUS.md" data-tags="st7789 현황 진행 상태 완료 미착수 status">
+        <span class="doc-title">ST7789 프로젝트 개발 현황 (STATUS)</span>
+        <span class="chip live">현행</span>
+        <span class="doc-desc">완료 / 진행 중 / 알려진 이슈 — 디스플레이 미배선 상태에서 컴파일·업로드까지 확인된 내용.</span>
+        <span class="doc-path">doc/st7789/STATUS.md</span>
+      </a>
+      <a class="doc" href="viewer.html?file=st7789/DEVLOG.md" data-tags="st7789 devlog 개발 변천사 히스토리 오프셋 colstart rowstart adafruit setcolrowstart">
+        <span class="doc-title">ST7789 프로젝트 개발 기록 (DEVLOG)</span>
+        <span class="chip live">현행</span>
+        <span class="doc-desc">패널 오프셋 조사, 랜드스케이프 선택 이유, 라이브러리 선택, 겪은 빌드 오류들.</span>
+        <span class="doc-path">doc/st7789/DEVLOG.md</span>
       </a>
     </div>
   </section>
