@@ -105,7 +105,7 @@
 
   <div class="eyebrow">Documentation Hub <span id="pageUpdated"></span></div>
   <h1>CYD Dashboard — 문서 모음</h1>
-  <p class="lede">ESP32-2432S028R("Cheap Yellow Display") 보드로 서울 날씨·원화 환율·국내 증시 20종목을 보여주는 임베디드 대시보드. 같은 데이터를 다른 보드(ESP32-WROOM-32 + 2.25" ST7789)에 올린 자매 프로젝트 문서도 함께 정리되어 있음.</p>
+  <p class="lede">ESP32-2432S028R("Cheap Yellow Display") 보드로 서울 날씨·원화 환율·국내 증시 20종목을 보여주는 임베디드 대시보드. 같은 데이터를 다른 보드(ESP32-WROOM-32 + 2.25" ST7789, ESP8266 + SSD1306 OLED)에 올린 자매 프로젝트 문서도 함께 정리되어 있음.</p>
   <a class="back" href="https://peter-cho-70.github.io/">← 문서 허브로 돌아가기</a>
 
   <div class="filter-wrap">
@@ -135,10 +135,10 @@
         <span class="doc-desc">날짜별 개발 타임라인 — 새 항목은 맨 위에 계속 append.</span>
         <span class="doc-path">doc/DEVLOG.md</span>
       </a>
-      <a class="doc" href="viewer.html?file=PROJECTS.md" data-tags="여러 프로젝트 관리 빌드 업로드 default_envs platformio 수정 st7789 weatherclock stockticker">
+      <a class="doc" href="viewer.html?file=PROJECTS.md" data-tags="여러 프로젝트 관리 빌드 업로드 default_envs platformio 수정 st7789 weatherclock stockticker esp8266 ssd1306">
         <span class="doc-title">여러 프로젝트 관리하기 (PROJECTS)</span>
         <span class="chip live">현행</span>
-        <span class="doc-desc">같은 저장소 안 여러 보드용 프로그램(WeatherClock/StockTicker/CYD/ST7789)을 어떻게 구분해서 빌드·업로드·수정하는지.</span>
+        <span class="doc-desc">같은 저장소 안 여러 보드용 프로그램(WeatherClock/StockTicker/CYD/ST7789/ESP8266-SSD1306)을 어떻게 구분해서 빌드·업로드·수정하는지. `-e` 플래그만으로는 부족하다는 정정 포함.</span>
         <span class="doc-path">doc/PROJECTS.md</span>
       </a>
     </div>
@@ -168,6 +168,12 @@
         <span class="doc-desc">8핀 배선도, Wi-Fi 설정, BOOT 버튼 조작(터치 없음), 화면이 잘리거나 뒤집혀 보일 때 체크리스트.</span>
         <span class="doc-path">doc/guide/st7789-setup.md</span>
       </a>
+      <a class="doc" href="viewer.html?file=guide/ssd1306-setup.md" data-tags="esp8266 ssd1306 oled 흑백 사용법 설명서 배선도 배선 wifi 라즈베리파이 raspberry pi gpio uart esptool 플래싱 부트로더 문제해결 트러블슈팅">
+        <span class="doc-title">사용 설명서 — ESP8266 + SSD1306 OLED, 배선도부터 라즈베리파이 GPIO 플래싱까지</span>
+        <span class="chip live">현행</span>
+        <span class="doc-desc">I2C 4핀 배선도, Wi-Fi 설정, USB 어댑터 없이 라즈베리파이 GPIO로 직접 플래싱하는 법(실기 검증), 화면 문제 체크리스트.</span>
+        <span class="doc-path">doc/guide/ssd1306-setup.md</span>
+      </a>
     </div>
   </section>
 
@@ -186,6 +192,25 @@
         <span class="chip live">현행</span>
         <span class="doc-desc">패널 오프셋 조사, 랜드스케이프 선택 이유, 라이브러리 선택, 겪은 빌드 오류들.</span>
         <span class="doc-path">doc/st7789/DEVLOG.md</span>
+      </a>
+    </div>
+  </section>
+
+  <section data-sec>
+    <h2>🔌 ESP8266 SSD1306 자매 프로젝트 <span class="folder">doc/ssd1306/</span></h2>
+    <p class="section-desc">같은 환율·증시 데이터(날씨 제외)를 훨씬 저렴한 ESP8266 + 0.96" SSD1306 흑백 OLED(128×64)에 올린 별도 프로젝트의 개발 현황/기록. 라즈베리파이 GPIO로 USB 어댑터 없이 직접 플래싱하는 방법까지 실기 검증됨.</p>
+    <div class="doc-list">
+      <a class="doc" href="viewer.html?file=ssd1306/STATUS.md" data-tags="esp8266 ssd1306 현황 진행 상태 완료 미착수 status">
+        <span class="doc-title">ESP8266 SSD1306 프로젝트 개발 현황 (STATUS)</span>
+        <span class="chip live">현행</span>
+        <span class="doc-desc">완료 / 진행 중 / 알려진 이슈 — 라즈베리파이 GPIO 플래싱으로 실기 부팅까지 확인된 내용, OLED 미배선 상태로 남은 부분.</span>
+        <span class="doc-path">doc/ssd1306/STATUS.md</span>
+      </a>
+      <a class="doc" href="viewer.html?file=ssd1306/DEVLOG.md" data-tags="esp8266 ssd1306 devlog 개발 변천사 히스토리 라즈베리파이 raspberry pi gpio uart esptool 플래싱 부트로더 platformio 버그">
+        <span class="doc-title">ESP8266 SSD1306 프로젝트 개발 기록 (DEVLOG)</span>
+        <span class="chip live">현행</span>
+        <span class="doc-desc">1bpp 비트맵 폰트 설계, platformio.ini 버그 발견, 디스크 풀 사고, 라즈베리파이 GPIO 플래싱 시행착오 전체 기록.</span>
+        <span class="doc-path">doc/ssd1306/DEVLOG.md</span>
       </a>
     </div>
   </section>
