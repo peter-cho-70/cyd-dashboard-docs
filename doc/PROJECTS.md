@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | **WeatherClock** | LilyGO T-Display-S3 (ESP32-S3, 병렬 ST7789 170×320) | 좌/우 2분할 | Wi-Fi 시계 + 도시별 날씨 | `examples/WeatherClock/` |
 | **StockTicker** | LilyGO T-Display-S3 (ESP32-S3, 병렬 ST7789 170×320) | 슬라이드 순환 | 환율 3종 + 국내 종목 15종 + 서울 날씨 | `examples/StockTicker/` |
-| **ESP32-2432S028R-Dashboard** | ESP32-2432S028R "CYD" (SPI ILI9341 320×240, 저항식 터치) | 카드형 3페이지 + 터치 | 서울 날씨 + 환율 4종 + 국내 증시 20+종목, 장 구분 자동 판정, 터치로 페이지 전환/종목 추가/KRX·NXT 전환 | `examples/ESP32-2432S028R-Dashboard/` |
+| **ESP32-2432S028R-Dashboard** | ESP32-2432S028R "CYD" (SPI ILI9341 320×240, 저항식 터치) | 카드형 3페이지 + 터치 | 서울 날씨(큰 시계) + 환율 4종(하나은행 고시) + 코스피/코스닥 + 국내 증시 20+종목, 장 구분 자동 판정. 선택: 보유 종목 파일(`holdings.h`)로 "내 주식"(평가금액·손익·수익률순). 터치 영역(이전/다음/정지), Wi-Fi 기본값(`secrets.h`) + 터치/휴대폰 설정 | `examples/ESP32-2432S028R-Dashboard/` |
 | **ST7789-225-Dashboard** | 범용 ESP32-WROOM-32 + 2.25" ST7789 SPI TFT(76×284, 터치 없음) | 한 항목씩 순환 | 위와 같은 데이터(시각 포함) + BOOT 버튼으로 조작 | `examples/ST7789-225-Dashboard/` |
 | **ESP8266-SSD1306-Dashboard** | 범용 ESP8266(NodeMCU/D1 mini) + 0.96" SSD1306 I2C OLED(128×64, 흑백) | 한 항목씩 순환 | 시각(KST) + 환율 4종 + 국내 증시 20종목 (날씨 제외), 흑백이라 등락은 삼각형 아이콘으로 표시 | `examples/ESP8266-SSD1306-Dashboard/` |
 
